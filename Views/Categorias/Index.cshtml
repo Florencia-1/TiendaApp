@@ -1,0 +1,34 @@
+@* La vista recibe un MODELO: una lista de Categoria. Lo declara @model. *@
+@model IEnumerable<TiendaApp.Models.Categoria>
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<h1>Categorías</h1>
+<p><a class="btn" asp-action="Create">+ Nueva categoría</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(m => m.Nombre)</th>
+            <th>@Html.DisplayNameFor(m => m.Descripcion)</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+    @* Recorremos la lista con un foreach de Razor. *@
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Nombre</td>
+            <td>@item.Descripcion</td>
+            <td class="actions">
+                @* asp-route-id pasa el Id en la URL: /Categorias/Edit/3 *@
+                <a asp-action="Edit" asp-route-id="@item.Id">Editar</a>
+                <a asp-action="Details" asp-route-id="@item.Id">Detalles</a>
+                <a asp-action="Delete" asp-route-id="@item.Id">Borrar</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

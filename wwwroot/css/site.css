@@ -1,0 +1,36 @@
+/* ============================================================
+   site.css  -  Estilos básicos (sin dependencias externas)
+   ============================================================ */
+* { box-sizing: border-box; }
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    color: #1f2d3d;
+    background: #f5f7fa;
+}
+.navbar {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #2563eb; padding: 12px 24px;
+}
+.navbar .brand { color: #fff; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
+.navbar .links a { color: #e0e7ff; margin-left: 18px; text-decoration: none; }
+.navbar .links a:hover { color: #fff; text-decoration: underline; }
+.container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+h1, h2 { color: #1e3a8a; }
+table { width: 100%; border-collapse: collapse; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+th, td { padding: 10px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+th { background: #eff6ff; }
+a.btn, button.btn, input[type=submit] {
+    display: inline-block; padding: 8px 14px; border-radius: 6px; border: none;
+    background: #2563eb; color: #fff; text-decoration: none; cursor: pointer; font-size: .95rem;
+}
+a.btn.secondary { background: #6b7280; }
+a.btn.danger, button.danger { background: #dc2626; }
+.form-group { margin-bottom: 14px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input[type=text], input[type=number], input[type=date], select, textarea {
+    width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;
+}
+.text-danger { color: #dc2626; font-size: .85rem; }
+.footer { text-align: center; color: #6b7280; padding: 24px; font-size: .85rem; }
+.actions a { margin-right: 8px; }

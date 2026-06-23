@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    ============================================================================
+    TiendaApp.csproj  -  Archivo de PROYECTO
+    ============================================================================
+    Este archivo le dice a .NET QUÉ tipo de proyecto es y QUÉ paquetes usa.
+    Es el equivalente al "pom.xml" de Java o al "package.json" de Node.
+
+    - Sdk="Microsoft.NET.Sdk.Web"  => es una app web (MVC / API).
+    - <TargetFramework>net8.0</...> => corre sobre .NET 8.
+    - <PackageReference ...>       => librerías NuGet que se descargan solas.
+    ============================================================================
+  -->
+
+  <PropertyGroup>
+    <!-- Versión de .NET sobre la que compila el proyecto. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- Habilita "usings implícitos": no hace falta escribir using System; etc. -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Activa los tipos de referencia anulables (avisos de posible null). -->
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Entity Framework Core: el ORM (Object-Relational Mapper) que traduce
+      objetos C# <-> tablas SQL para que NO escribas SQL a mano.
+
+      - SqlServer : proveedor para conectar a SQL Server.
+      - Tools     : habilita los comandos de consola (Add-Migration, Update-Database...).
+      - Design    : necesario para migraciones y para el scaffolding (DB First).
+    -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.6" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.6">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.6">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!--
+    Los archivos de DbFirst/ son MUESTRAS de código (DB First) para leer, no para
+    compilar. Se excluyen de la compilación para que NO cuenten como un segundo
+    DbContext (si no, "Add-Migration" fallaría con "More than one DbContext was
+    found"). Igual quedan visibles en el Explorador de soluciones.
+  -->
+  <ItemGroup>
+    <Compile Remove="DbFirst/**/*.cs" />
+    <None Include="DbFirst/**/*.cs" />
+  </ItemGroup>
+
+</Project>

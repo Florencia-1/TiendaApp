@@ -1,0 +1,9 @@
+@* ===========================================================================
+   _ViewImports.cshtml
+   Se aplica a TODAS las vistas. Acá importamos namespaces y, sobre todo,
+   habilitamos los "Tag Helpers" (asp-for, asp-action, asp-controller...),
+   que son las atributos mágicos asp-* que ves en los formularios.
+   =========================================================================== *@
+@using TiendaApp
+@using TiendaApp.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

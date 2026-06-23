@@ -1,0 +1,10 @@
+# Carpetas de compilación
+bin/
+obj/
+
+# Carpetas de Visual Studio
+.vs/
+*.user
+
+# Archivos de usuario locales
+appsettings.Local.json

@@ -1,0 +1,5 @@
+[
+  { "nombre": "Café molido 500g", "precio": 4500, "stock": 40, "categoriaId": 2 },
+  { "nombre": "Lavandina 1L",     "precio": 1300, "stock": 90, "categoriaId": 3 },
+  { "nombre": "Jugo Naranja 1L",  "precio": 990,  "stock": 55, "categoriaId": 1 }
+]

@@ -1,0 +1,38 @@
+@* ===========================================================================
+   _Layout.cshtml  -  PLANTILLA MAESTRA
+   Es el "marco" HTML que comparten todas las páginas (menú, pie, estilos).
+   El contenido propio de cada vista se inyecta donde está @RenderBody().
+   =========================================================================== *@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tienda MVC</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a class="brand" asp-controller="Home" asp-action="Index">🛒 Tienda MVC</a>
+            <div class="links">
+                <a asp-controller="Home" asp-action="Index">Inicio</a>
+                <a asp-controller="Productos" asp-action="Index">Productos</a>
+                <a asp-controller="Categorias" asp-action="Index">Categorías</a>
+                <a href="/api/productosapi/exportar" target="_blank">API JSON</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        @RenderBody()  @* <-- Acá se inserta el contenido de cada vista *@
+    </main>
+
+    <footer class="footer">
+        <span>Proyecto educativo - ASP.NET Core MVC + EF Core</span>
+    </footer>
+
+    @* Sección opcional para scripts propios de cada vista. *@
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

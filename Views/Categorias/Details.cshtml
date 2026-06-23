@@ -1,0 +1,28 @@
+@model TiendaApp.Models.Categoria
+@{
+    ViewData["Title"] = "Detalle de categoría";
+}
+
+<h1>@Model.Nombre</h1>
+<p>@Model.Descripcion</p>
+
+<h2>Productos de esta categoría</h2>
+@* Model.Productos viene cargado por el Include() del controlador. *@
+@if (Model.Productos.Any())
+{
+    <table>
+        <thead><tr><th>Producto</th><th>Precio</th><th>Stock</th></tr></thead>
+        <tbody>
+        @foreach (var p in Model.Productos)
+        {
+            <tr><td>@p.Nombre</td><td>$@p.Precio</td><td>@p.Stock</td></tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>(Sin productos)</p>
+}
+
+<p style="margin-top:16px;"><a class="btn secondary" asp-action="Index">Volver</a></p>

@@ -1,0 +1,18 @@
+@model TiendaApp.Models.Producto
+@{
+    ViewData["Title"] = "Borrar producto";
+}
+
+<h1 class="text-danger">¿Borrar este producto?</h1>
+
+<table>
+    <tr><th>Nombre</th><td>@Model.Nombre</td></tr>
+    <tr><th>Precio</th><td>$@Model.Precio</td></tr>
+    <tr><th>Categoría</th><td>@Model.Categoria?.Nombre</td></tr>
+</table>
+
+<form asp-action="Delete" method="post" style="margin-top:16px;">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn danger">Sí, borrar</button>
+    <a class="btn secondary" asp-action="Index">Cancelar</a>
+</form>

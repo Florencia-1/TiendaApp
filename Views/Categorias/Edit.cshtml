@@ -1,0 +1,28 @@
+@model TiendaApp.Models.Categoria
+@{
+    ViewData["Title"] = "Editar categoría";
+}
+
+<h1>Editar categoría</h1>
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    @* Campo OCULTO con el Id: necesario para que el POST sepa qué fila editar. *@
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Descripcion"></label>
+        <textarea asp-for="Descripcion" rows="3"></textarea>
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn">Guardar cambios</button>
+    <a class="btn secondary" asp-action="Index">Cancelar</a>
+</form>

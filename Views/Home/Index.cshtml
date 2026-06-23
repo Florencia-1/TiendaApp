@@ -1,0 +1,24 @@
+@* Vista de inicio. No usa modelo; sólo HTML + Razor para el título. *@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h1>Tienda MVC — Proyecto educativo</h1>
+<p>Esta aplicación de ejemplo muestra los conceptos clave de ASP.NET Core MVC + Entity Framework Core:</p>
+
+<table>
+    <thead>
+        <tr><th>Concepto</th><th>Dónde verlo</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Code First + Migraciones</td><td><code>Models/</code>, <code>Data/TiendaDbContext.cs</code></td></tr>
+        <tr><td>CRUD con el DbContext</td><td><a asp-controller="Productos" asp-action="Index">Productos</a>, <a asp-controller="Categorias" asp-action="Index">Categorías</a></td></tr>
+        <tr><td>Relación 1‑a‑N</td><td>Producto → Categoría</td></tr>
+        <tr><td>Serialización JSON</td><td><a href="/api/productosapi/exportar" target="_blank">/api/productosapi/exportar</a></td></tr>
+        <tr><td>DB First (scaffolding)</td><td>carpeta <code>DbFirst/</code></td></tr>
+    </tbody>
+</table>
+
+<p style="margin-top:18px;">
+    <a class="btn" asp-controller="Productos" asp-action="Index">Ver productos →</a>
+</p>
